@@ -1,13 +1,6 @@
 
 # cargo-vet imports lock
 
-[[publisher.byteorder]]
-version = "1.5.0"
-when = "2023-10-06"
-user-id = 189
-user-login = "BurntSushi"
-user-name = "Andrew Gallant"
-
 [[publisher.itoa]]
 version = "1.0.3"
 when = "2022-08-03"
