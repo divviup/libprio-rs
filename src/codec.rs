@@ -9,7 +9,6 @@
 //!
 //! [1]: https://datatracker.ietf.org/doc/html/rfc8446#section-3
 
-use byteorder::{BigEndian, ReadBytesExt};
 use std::{
     convert::TryInto,
     error::Error,
@@ -198,7 +197,9 @@ impl Encode for u8 {
 
 impl Decode for u16 {
     fn decode(bytes: &mut Cursor<&[u8]>) -> Result<Self, CodecError> {
-        Ok(bytes.read_u16::<BigEndian>()?)
+        let mut buffer = [0; 2];
+        bytes.read_exact(&mut buffer)?;
+        Ok(u16::from_be_bytes(buffer))
     }
 }
 
@@ -215,7 +216,9 @@ impl Encode for u16 {
 
 impl Decode for u32 {
     fn decode(bytes: &mut Cursor<&[u8]>) -> Result<Self, CodecError> {
-        Ok(bytes.read_u32::<BigEndian>()?)
+        let mut buffer = [0; 4];
+        bytes.read_exact(&mut buffer)?;
+        Ok(u32::from_be_bytes(buffer))
     }
 }
 
@@ -232,7 +235,9 @@ impl Encode for u32 {
 
 impl Decode for u64 {
     fn decode(bytes: &mut Cursor<&[u8]>) -> Result<Self, CodecError> {
-        Ok(bytes.read_u64::<BigEndian>()?)
+        let mut buffer = [0; 8];
+        bytes.read_exact(&mut buffer)?;
+        Ok(u64::from_be_bytes(buffer))
     }
 }
 
